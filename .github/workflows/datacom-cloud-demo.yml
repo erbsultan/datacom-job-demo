@@ -1,0 +1,33 @@
+name: Datacom Cloud Demo
+
+on: [push]
+
+env:
+  STUDENT_NAME: Erbol
+  TASK_NAME: GitHub Actions Workflow
+  CLOUD_PROVIDER: Azure
+
+jobs:
+  cloud-demo:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Show workflow trigger
+        run: echo "This workflow was triggered by ${{ github.event_name }}"
+
+      - name: Show repository information
+        run: |
+          echo "Repository: ${{ github.repository }}"
+          echo "Branch: ${{ github.ref }}"
+
+      - name: Print task variables
+        run: |
+          echo "Student: $STUDENT_NAME"
+          echo "Task: $TASK_NAME"
+          echo "Cloud Provider: $CLOUD_PROVIDER"
+
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: List repository files
+        run: ls -la
